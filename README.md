@@ -15,6 +15,7 @@ Base de conocimiento de procedimientos, comandos, configuraciones y soluciones a
 ### Linux
 
 - [Fedora: recuperar NVIDIA tras actualizar el kernel (RPM Fusion / akmods)](linux/fedora-nvidia-akmods-kernel-upgrade.md)
+- [Fedora 44: reparar VirtualBox rc=-1908 (Oracle / RPM Fusion)](linux/fedora-virtualbox-rc1908-oracle-rpmfusion.md)
 - [Ubuntu: usuario invitado sin contraseña con LightDM](linux/ubuntu-invitado-lightdm.md)
 - [Bash: prompt abreviado, Conda/Mamba y configuración modular](linux/bashrc-optimizacion.md)
 
