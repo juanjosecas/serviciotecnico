@@ -15,6 +15,7 @@ Base de conocimiento de procedimientos, comandos, configuraciones y soluciones a
 ### Linux
 
 - [Ubuntu: usuario invitado sin contraseña con LightDM](linux/ubuntu-invitado-lightdm.md)
+- [Bash: prompt abreviado, Conda/Mamba y configuración modular](linux/bashrc-optimizacion.md)
 
 ### Windows
 
