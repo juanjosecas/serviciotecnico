@@ -8,6 +8,10 @@ Base de conocimiento de procedimientos, comandos, configuraciones y soluciones a
 
 - [OpenFOAM v2406 con Docker en Linux](software-cientifico/openfoam/docker-v2406.md)
 
+### Linux
+
+- [Ubuntu: usuario invitado sin contraseña con LightDM](linux/ubuntu-invitado-lightdm.md)
+
 ### Windows
 
 - [Gmail y reCAPTCHA: fallos por redirecciones en hosts (Windows 11)](windows/gmail-recaptcha-hosts.md)
