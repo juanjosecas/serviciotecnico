@@ -114,6 +114,56 @@ PS1='\[\e[1;33m\]$(__conda_prompt)\[\e[1;32m\]\u@\h \[\e[1;34m\]\w\[\e[1;35m\]$(
 
 Ejemplo: (md_env) usuario@fedora ~/proyecto [main*]. El asterisco indica cambios versionados, incluidos los preparados para commit; no detecta archivos nuevos sin seguimiento. En repositorios muy grandes se puede omitir git status para reducir latencia.
 
+## Caso práctico: acortar rutas sin perder el entorno Conda
+
+**Síntoma:** después de redefinir `PS1` para mostrar solo los últimos tres directorios, desaparece el prefijo `(base)` o el nombre del entorno activo.
+
+Ejemplo esperado:
+
+```text
+(base) juan@fedora .../informe_llm/20261111_160403_271898/termodinamica_xtb
+$
+```
+
+**Causa:** reemplazar `PS1` puede eliminar la modificación que Conda había aplicado al prompt. Además, si Conda sigue cambiando `PS1` y un script propio agrega el nombre del entorno, pueden aparecer prefijos duplicados.
+
+### Solución mínima si Conda administra el prompt
+
+Primero probar **sin modificar PS1**:
+
+```bash
+export PROMPT_DIRTRIM=3
+```
+
+Este ajuste acorta las rutas que `PS1` representa mediante `\\w`, manteniendo normalmente el indicador de Conda. Para persistirlo, agregar `export PROMPT_DIRTRIM=3` al final de `~/.bashrc`. Si `PS1` ya fue sobrescrito, restaurar la definición original o adoptar la opción siguiente.
+
+### Solución con prompt personalizado de dos líneas
+
+La configuración modular de la sección anterior usa `CONDA_DEFAULT_ENV` y una función `__conda_prompt`. En ese caso, deshabilitar la alteración automática del prompt y dejar que el módulo `90-prompt.sh` construya el prefijo:
+
+```bash
+conda config --set changeps1 false
+```
+
+Ubicar `~/.bashrc.d/90-prompt.sh` **después** de la inicialización de Conda y del hook de Mamba, mediante el cargador del principio de este documento. No definir un segundo `PS1` después de ese cargador.
+
+La función `__conda_prompt` de la sección anterior mantiene visibles `(base)` y otros entornos; `PROMPT_DIRTRIM=3` conserva los tres componentes finales de la ruta. El prompt también puede mostrar la rama Git.
+
+### Comprobación
+
+```bash
+printf 'CONDA_DEFAULT_ENV=%s\\n' "${CONDA_DEFAULT_ENV:-}"
+printf 'CONDA_PROMPT_MODIFIER=%s\\n' "${CONDA_PROMPT_MODIFIER:-}"
+printf 'PROMPT_DIRTRIM=%s\\n' "${PROMPT_DIRTRIM:-}"
+declare -p PS1
+conda activate base
+conda deactivate
+```
+
+Verificar el prefijo después de activar y desactivar entornos. `source ~/.bashrc` carga el archivo, pero las modificaciones de Conda en la sesión actual pueden diferir de una terminal nueva: validar también en una nueva sesión interactiva.
+
+**Reversión:** retirar la configuración personalizada y ejecutar `conda config --set changeps1 true` si se desea devolver a Conda el control del prefijo. Restaurar la copia previa de `~/.bashrc` si se cambió su estructura.
+
 ## Alias optimizados
 
 Archivo ~/.bashrc.d/30-aliases.sh:
