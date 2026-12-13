@@ -1,1 +1,13 @@
-# serviciotecnico
+# Servicio técnico
+
+Base de conocimiento de procedimientos, comandos, configuraciones y soluciones a problemas técnicos. Cada instructivo se conserva en Markdown, organizado por tema.
+
+## Índice
+
+### Software científico
+
+- [OpenFOAM v2406 con Docker en Linux](software-cientifico/openfoam/docker-v2406.md)
+
+## Organización
+
+Los nuevos instructivos se incorporan en carpetas temáticas según corresponda: Linux, Windows, redes, contenedores, hardware, programación y software científico. Registrar versiones, comandos reproducibles, errores y soluciones verificadas; distinguir las soluciones probadas de las propuestas pendientes de validación.
