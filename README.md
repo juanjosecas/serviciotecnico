@@ -8,6 +8,10 @@ Base de conocimiento de procedimientos, comandos, configuraciones y soluciones a
 
 - [OpenFOAM v2406 con Docker en Linux](software-cientifico/openfoam/docker-v2406.md)
 
+### Hardware y recuperación de datos
+
+- [Ubuntu: diagnóstico y recuperación de HDD USB con NTFS dañado](hardware/recuperacion-hdd-ntfs-usb-ubuntu.md)
+
 ### Linux
 
 - [Ubuntu: usuario invitado sin contraseña con LightDM](linux/ubuntu-invitado-lightdm.md)
